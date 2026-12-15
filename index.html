@@ -5,17 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VRRP: demonstração</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #14244a; color: #fff;
-           display: flex; align-items: center; justify-content: center;
-           min-height: 100vh; margin: 0; text-align: center; padding: 16px; }
-    h1 { font-size: 1.6rem; }
-    p { color: #d9b44a; }
+    :root { --fundo: #14244a; --texto: #ffffff; --destaque: #d9b44a; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 24px 16px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--fundo); color: var(--texto);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      text-align: center;
+    }
+    main { width: 100%; max-width: 800px; }
+    h1 { font-size: clamp(1.4rem, 5vw, 2.2rem); margin: 0 0 8px; }
+    .sub { color: var(--destaque); margin: 0 0 24px; font-size: 1rem; }
+    video { width: 100%; border-radius: 8px; background: #000; display: none; }
+    #aviso { font-size: 1.1rem; margin: 0; }
+    footer { margin-top: 28px; font-size: .8rem; opacity: .7; }
   </style>
 </head>
 <body>
   <main>
     <h1>VRRP: um endereço, três máquinas</h1>
-    <p>Demonstração disponível em breve.</p>
+    <p class="sub">Virtual Router Redundancy Protocol · Keepalived e Nginx</p>
+
+    <video id="video" controls playsinline preload="metadata"></video>
+    <p id="aviso">Demonstração disponível em breve.</p>
+
+    <footer>Protocolos de Comunicação · Universidade da Beira Interior</footer>
   </main>
+
+  <script>
+    // Quando existir um ficheiro "demo.mp4" ao lado deste index.html,
+    // o vídeo aparece sozinho. Até lá, mostra a mensagem provisória.
+    var v = document.getElementById("video");
+    var aviso = document.getElementById("aviso");
+    v.addEventListener("loadedmetadata", function () {
+      v.style.display = "block";
+      aviso.style.display = "none";
+    });
+    v.addEventListener("error", function () {
+      v.style.display = "none";
+      aviso.style.display = "block";
+    });
+    v.src = "demo.mp4?v=" + Date.now();
+  </script>
 </body>
 </html>
